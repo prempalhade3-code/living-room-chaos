@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Living Room</title>
+<style>
+html,body{margin:0;height:100%;background:#0d0c0a;overflow:hidden;font:400 14px/1.6 "Optima","Avenir Next",Avenir,"Segoe UI",sans-serif;color:#efe8da;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block;outline:none;touch-action:none}
+#dot{position:fixed;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:rgba(255,252,245,.75);box-shadow:0 0 3px rgba(0,0,0,.55);opacity:0;transition:opacity .4s,transform .18s,background .18s;pointer-events:none}
+#dot.on{opacity:.8}#dot.hot{transform:scale(2.5);background:rgba(255,252,245,.1);box-shadow:0 0 0 .7px #fffaf0,0 0 4px rgba(0,0,0,.6);opacity:1}
+#dot.held{opacity:0}
+#gate{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,5vw,64px);background:linear-gradient(0deg,rgba(10,8,6,.72),rgba(10,8,6,.12) 46%,rgba(10,8,6,0));transition:opacity .9s;cursor:pointer}
+#gate.off{opacity:0;pointer-events:none}
+#gate h1{font-weight:400;font-size:clamp(28px,4vw,50px);line-height:1.1;margin:0 0 12px}
+#gate p{margin:0;max-width:62ch;color:#d9d0be}
+#gate button{all:unset;cursor:pointer;margin-top:22px;align-self:flex-start;padding:11px 26px;border:1px solid rgba(239,232,218,.65);transition:background .2s,color .2s}
+#gate button:hover,#gate button:focus-visible{background:#efe8da;color:#17130e}
+#gate button[disabled]{opacity:.65;cursor:default;background:none;color:inherit}
+kbd{font:inherit;color:#fffaf0;border-bottom:1px solid rgba(255,250,240,.35)}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.js","addons/":"./vendor/addons/","bvh":"./vendor/bvh.js","rapier":"./vendor/rapier.js"}}</script>
+</head><body>
+<canvas id="c" tabindex="0" aria-label="Interactive three-dimensional living room"></canvas><div id="dot"></div>
+<div id="gate"><h1>The Living Room</h1><p>Walk with <kbd>W A S D</kbd> and look with the mouse. Click or press <kbd>E</kbd> to touch, press, sit, pick up or switch. Hold and drag a curtain to draw it. While holding something, hold the right button to turn it, scroll to bring it closer, click to set it down, or press <kbd>F</kbd> to throw it. Right-click or <kbd>G</kbd> lifts the lamp and the framed print. Glass and china break; <kbd>R</kbd> puts everything back. <kbd>V</kbd> returns to the photographer's balcony, <kbd>Esc</kbd> releases.</p><button id="go" disabled>Preparing the room</button></div>
+<script type="module" src="./src/main.js"></script>
+</body></html>
