@@ -1,0 +1,1 @@
+pkill -u ue; sleep 4; ls -d /opt/ue/Engine/Plugins/*/{Interchange*,OpenImageDenoise,NNEDenoiser,PythonScriptPlugin,EditorScriptingUtilities}* /opt/ue/Engine/Plugins/Interchange/*/ 2>/dev/null; pgrep -u ue | wc -l
